@@ -251,7 +251,10 @@ export default function ShowDetailsView({ show, isVisible, onClose }: ShowDetail
 
             {/* Show Info */}
             <View style={styles.infoSection}>
-              <Text style={styles.showTitle}>{show.name}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                <Text style={styles.showTitle}>{show.name}</Text>
+              </View>
+              <View style={styles.detailSection}>
               <Text style={styles.showSchedule}>{formatShowTime(show)}</Text>
               {show.hosts && (
                 <Text style={styles.showHosts}>Hosted by {show.hosts}</Text>
@@ -259,6 +262,17 @@ export default function ShowDetailsView({ show, isVisible, onClose }: ShowDetail
               <Text style={styles.archiveCount}>
                 {archives.length} archived episode{archives.length !== 1 ? 's' : ''}
               </Text>
+              <TouchableOpacity
+                  style={styles.bellIconButton}
+                  onPress={() => {
+                    // TODO: Implement notification logic
+                  }}
+                  accessibilityLabel="Notify me about this show"
+                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                >
+                  <Icon name="notifications-outline" size={28} color="#FFF" />
+                </TouchableOpacity>
+                </View>
             </View>
 
             {/* Archives List */}
@@ -509,6 +523,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: 4,
   },
+  detailSection: {
+    flexDirection: 'column'
+  },
   showHosts: {
     color: '#CCCCCC',
     fontSize: 16,
@@ -635,6 +652,10 @@ const styles = StyleSheet.create({
     color: '#888',
     fontSize: 16,
     fontStyle: 'italic',
+  },
+  bellIconButton: {
+    marginLeft: 12,
+    padding: 4,
   },
   bottomPadding: {
     height: 100,
